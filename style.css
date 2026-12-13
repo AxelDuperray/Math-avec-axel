@@ -1,0 +1,333 @@
+/* =========================================================
+   Maths avec Axel : feuille de style commune à tout le site
+   Mise en page : colonne centrée, en-tête fin, cartes sobres,
+   bandeau d'accueil sur papier à petits carreaux.
+   ========================================================= */
+
+/* ---------- 1. Couleurs et polices (à modifier ici seulement) ---------- */
+:root {
+  --fond: #f6f7f9;
+  --surface: #ffffff;
+  --encre: #151a22;
+  --texte-doux: #5a6474;
+  --trait: #dfe3ea;
+  --quadrillage: #e8ecf2;
+  --accent: #1f4f8f;
+  --accent-doux: #e8eef7;
+  --succes: #2f6b45;
+  --succes-doux: #e4f1e8;
+  --attention: #8a5a00;
+  --attention-doux: #fff1d1;
+  --police-titre: "STIX Two Text", Georgia, "Times New Roman", serif;
+  --police-texte: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --largeur: 68rem;
+  --rayon: 10px;
+}
+
+/* Mode sombre automatique (selon le réglage de l'appareil) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #0f1319;
+    --surface: #161c25;
+    --encre: #e7ebf1;
+    --texte-doux: #9ba6b6;
+    --trait: #273041;
+    --quadrillage: #1c2430;
+    --accent: #86b2ea;
+    --accent-doux: #1b2b42;
+    --succes: #7cc596;
+    --succes-doux: #173022;
+    --attention: #f0c36b;
+    --attention-doux: #3a2c10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fond: #0f1319;
+  --surface: #161c25;
+  --encre: #e7ebf1;
+  --texte-doux: #9ba6b6;
+  --trait: #273041;
+  --quadrillage: #1c2430;
+  --accent: #86b2ea;
+  --accent-doux: #1b2b42;
+  --succes: #7cc596;
+  --succes-doux: #173022;
+  --attention: #f0c36b;
+  --attention-doux: #3a2c10;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; }
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ---------- 3. En-tête et menu ---------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--trait);
+}
+.entete-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.9rem;
+}
+.marque {
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--encre);
+  text-decoration: none;
+}
+.marque em { font-weight: 500; color: var(--accent); }
+.menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.menu a {
+  color: var(--texte-doux);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding-block: 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+.menu a:hover { color: var(--encre); }
+.menu a[aria-current="page"] { color: var(--encre); border-bottom-color: var(--accent); }
+
+/* ---------- 4. Bandeau d'accueil (papier à petits carreaux) ---------- */
+.accueil {
+  padding-block: 4.5rem 4rem;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--quadrillage) 1px, transparent 1px),
+    linear-gradient(90deg, var(--quadrillage) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-bottom: 1px solid var(--trait);
+}
+.accueil-court { padding-block: 3rem 2.5rem; }
+.surtitre {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.accueil h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); max-width: 22ch; }
+.chapeau { max-width: 38rem; margin: 1.25rem 0 2rem; font-size: 1.15rem; color: var(--texte-doux); }
+.accueil-court .chapeau { margin-bottom: 0; }
+.fil { margin: 0 0 1rem; font-size: 0.9rem; color: var(--texte-doux); }
+
+/* ---------- 5. Boutons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.bouton {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bouton:hover { filter: brightness(1.1); }
+.bouton-secondaire { background: var(--surface); color: var(--accent); }
+
+/* ---------- 6. Sections ---------- */
+.section { padding-block: 4rem; }
+.section-alternee { background: var(--surface); border-block: 1px solid var(--trait); }
+.section-tete { display: grid; gap: 0.5rem; max-width: 40rem; margin-bottom: 2rem; }
+.section-tete h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.section-tete p { margin: 0; color: var(--texte-doux); }
+
+/* ---------- 7. Cartes ---------- */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  color: inherit;
+  text-decoration: none;
+}
+.section-alternee .carte { background: var(--fond); }
+a.carte { transition: border-color 0.15s, transform 0.15s; }
+a.carte:hover { border-color: var(--accent); transform: translateY(-2px); }
+.carte h3 { font-size: 1.5rem; }
+.carte p { margin: 0; color: var(--texte-doux); }
+.carte .niveaux-liste { color: var(--encre); font-weight: 500; }
+.carte ul { display: grid; gap: 0.3rem; margin: 0; padding-left: 1.1rem; font-size: 0.97rem; }
+.est-bientot { border-style: dashed; }
+.lien-fleche { margin-top: auto; padding-top: 0.5rem; color: var(--accent); font-size: 0.95rem; font-weight: 600; }
+
+.pastille {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-doux);
+  color: var(--texte-doux);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.pastille-ok { background: var(--succes-doux); color: var(--succes); }
+
+/* Étiquette des informations provisoires (à retirer une fois complétées) */
+.a-completer {
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: var(--attention-doux);
+  color: var(--attention);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- 8. Les classes (6e, 5e, 4e, 3e) ---------- */
+.classe-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--trait);
+}
+.classe-nom {
+  font-family: var(--police-titre);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+.classe-nom sup { font-size: 0.5em; }
+.cycle { font-size: 0.8rem; font-weight: 500; color: var(--texte-doux); text-align: right; }
+
+/* ---------- 9. Cours particuliers et contact ---------- */
+.bandeau {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+}
+.bandeau p { max-width: 40rem; color: var(--texte-doux); }
+.infos { display: grid; gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.infos li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; }
+.infos strong { min-width: 7rem; }
+.contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0; font-size: 1.2rem; font-weight: 500; }
+
+/* ---------- 10. Page d'un niveau (ex. Collège) ---------- */
+.sommaire { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+.sommaire a {
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--encre);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sommaire a:hover { border-color: var(--accent); color: var(--accent); }
+
+.bloc-classe {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--trait);
+  scroll-margin-top: 5rem;
+}
+.bloc-classe:first-of-type { border-top: 0; padding-top: 0; }
+.bloc-classe .classe-nom { font-size: 3rem; }
+.bloc-classe .cycle { display: block; margin-top: 0.6rem; text-align: left; }
+.bloc-classe p.resume { margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--texte-doux); }
+
+.liste-chapitres {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: chapitre;
+}
+.liste-chapitres li {
+  counter-increment: chapitre;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 8px;
+  color: var(--texte-doux);
+}
+.liste-chapitres li::before {
+  content: counter(chapitre);
+  min-width: 1.4rem;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+/* Un chapitre en ligne = un titre entouré d'un lien */
+.liste-chapitres li:has(a) { border-color: var(--accent); }
+.liste-chapitres a { color: var(--encre); font-weight: 600; text-decoration: none; }
+.liste-chapitres a:hover { color: var(--accent); }
+.note { margin: 0 0 1.5rem; font-size: 0.95rem; color: var(--texte-doux); }
+
+/* ---------- 11. Pied de page ---------- */
+.pied { padding-block: 2rem; font-size: 0.9rem; color: var(--texte-doux); }
+.pied-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; }
+.pied p { margin: 0; }
+
+/* ---------- 12. Téléphone ---------- */
+@media (max-width: 720px) {
+  .accueil { padding-block: 3rem; }
+  .section { padding-block: 3rem; }
+  .bandeau { grid-template-columns: 1fr; }
+  .bloc-classe { grid-template-columns: 1fr; gap: 1rem; }
+}
