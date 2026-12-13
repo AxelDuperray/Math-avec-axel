@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths avec Axel</title>
+  <meta name="claude:search" content="Page d'accueil du site Maths avec Axel : cours et exercices corrigés de mathématiques, du collège à la prépa, et cours particuliers. Présente les niveaux (collège disponible, lycée et prépa à venir), les classes de la 6e à la 3e, puis un encart cours particuliers et contact. Style sobre, bandeau sur papier à petits carreaux.">
+  <meta name="description" content="Cours, exercices corrigés et cours particuliers de mathématiques, du collège à la prépa.">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap">
+
+  <!-- Design commun à tout le site -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Statistiques GoatCounter : remplacer VOTRE-COMPTE, puis retirer les deux lignes de commentaire autour
+  <script data-goatcounter="https://VOTRE-COMPTE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  -->
+</head>
+<body>
+
+  <!-- ===== En-tête (identique sur toutes les pages) ===== -->
+  <header class="entete">
+    <div class="conteneur entete-ligne">
+      <a class="marque" href="index.html">Maths <em>avec</em> Axel</a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="college/index.html">Collège</a>
+        <a href="#cours-particuliers">Cours particuliers</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Bandeau d'accueil ===== -->
+    <section class="accueil">
+      <div class="conteneur">
+        <p class="surtitre">Mathématiques pour tous · du collège à la prépa</p>
+        <h1>Des maths claires, rigoureuses, expliquées pas à pas.</h1>
+        <p class="chapeau">Des cours rédigés étape par étape et des exercices corrigés en détail, pour progresser à son rythme ou avec un accompagnement individuel.</p>
+        <div class="actions">
+          <a class="bouton" href="college/index.html">Commencer par le collège</a>
+          <a class="bouton bouton-secondaire" href="#cours-particuliers">Cours particuliers</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Les niveaux ===== -->
+    <section id="niveaux" class="section">
+      <div class="conteneur">
+        <div class="section-tete">
+          <h2>Les niveaux</h2>
+          <p>Le site s'enrichit au fil du temps, en commençant par le collège.</p>
+        </div>
+
+        <div class="grille">
+          <a class="carte" href="college/index.html">
+            <span class="pastille pastille-ok">Disponible</span>
+            <h3>Collège</h3>
+            <p class="niveaux-liste">6<sup>e</sup> · 5<sup>e</sup> · 4<sup>e</sup> · 3<sup>e</sup></p>
+            <p>Nombres, calcul littéral, géométrie et données, jusqu'au brevet.</p>
+            <span class="lien-fleche">Voir le collège →</span>
+          </a>
+
+          <div class="carte est-bientot">
+            <span class="pastille">Bientôt</span>
+            <h3>Lycée</h3>
+            <p class="niveaux-liste">2<sup>de</sup> · 1<sup>re</sup> · Terminale</p>
+            <p>Fonctions, suites, probabilités et géométrie, jusqu'au bac.</p>
+          </div>
+
+          <div class="carte est-bientot">
+            <span class="pastille">Bientôt</span>
+            <h3>Prépa et concours</h3>
+            <p class="niveaux-liste">CPGE · Concours général</p>
+            <p>Cours approfondis et corrections détaillées de sujets de concours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Le collège, classe par classe ===== -->
+    <section id="college" class="section section-alternee">
+      <div class="conteneur">
+        <div class="section-tete">
+          <h2>Le collège, classe par classe</h2>
+          <p>Quelques chapitres phares de chaque année. Le programme complet est sur la page Collège.</p>
+        </div>
+
+        <div class="grille">
+          <a class="carte" href="college/index.html#sixieme">
+            <div class="classe-tete">
+              <span class="classe-nom">6<sup>e</sup></span>
+              <span class="cycle">Cycle 3</span>
+            </div>
+            <ul>
+              <li>Nombres décimaux et fractions</li>
+              <li>Proportionnalité</li>
+              <li>Angles et symétrie axiale</li>
+            </ul>
+          </a>
+
+          <a class="carte" href="college/index.html#cinquieme">
+            <div class="classe-tete">
+              <span class="classe-nom">5<sup>e</sup></span>
+              <span class="cycle">Cycle 4</span>
+            </div>
+            <ul>
+              <li>Nombres relatifs</li>
+              <li>Premiers pas en calcul littéral</li>
+              <li>Triangles et parallélogrammes</li>
+            </ul>
+          </a>
+
+          <a class="carte" href="college/index.html#quatrieme">
+            <div class="classe-tete">
+              <span class="classe-nom">4<sup>e</sup></span>
+              <span class="cycle">Cycle 4</span>
+            </div>
+            <ul>
+              <li>Puissances</li>
+              <li>Équations</li>
+              <li>Théorème de Pythagore</li>
+            </ul>
+          </a>
+
+          <a class="carte" href="college/index.html#troisieme">
+            <div class="classe-tete">
+              <span class="classe-nom">3<sup>e</sup></span>
+              <span class="cycle">Cycle 4 · Brevet</span>
+            </div>
+            <ul>
+              <li>Fonctions affines</li>
+              <li>Théorème de Thalès</li>
+              <li>Trigonométrie</li>
+            </ul>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cours particuliers ===== -->
+    <section id="cours-particuliers" class="section">
+      <div class="conteneur bandeau">
+        <div>
+          <div class="section-tete">
+            <h2>Cours particuliers</h2>
+          </div>
+          <p>Un accompagnement individuel, adapté au niveau et aux objectifs de chaque élève : reprendre les bases, préparer un contrôle ou le brevet, viser plus haut.</p>
+          <ul class="infos">
+            <li><strong>Niveaux</strong> <span class="a-completer">À compléter</span></li>
+            <li><strong>Format</strong> <span class="a-completer">À compléter (domicile, visio)</span></li>
+            <li><strong>Tarifs</strong> <span class="a-completer">À compléter</span></li>
+          </ul>
+        </div>
+        <a class="bouton" href="#contact">Me contacter</a>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section section-alternee">
+      <div class="conteneur">
+        <div class="section-tete">
+          <h2>Contact</h2>
+          <p>Pour une question ou un cours particulier, écrivez-moi.</p>
+        </div>
+        <p class="contact-mail">
+          <a href="mailto:contact@mathsavecaxel.fr">contact@mathsavecaxel.fr</a>
+          <span class="a-completer">Adresse provisoire</span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Pied de page (identique sur toutes les pages) ===== -->
+  <footer class="pied">
+    <div class="conteneur pied-ligne">
+      <p>© 2026 Maths avec Axel · Axel Duperray</p>
+      <p>Mentions légales (à venir)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
